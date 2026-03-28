@@ -1,7 +1,7 @@
 import React from 'react';
 
-const CategoryCard = ({ name, img }) => (
-  <div className="flex-shrink-0 group cursor-pointer">
+const CategoryCard = ({ name, img, onClick }) => (
+  <div onClick={onClick} className="flex-shrink-0 group cursor-pointer">
     <div className="relative w-40 h-40 rounded-2xl overflow-hidden border border-white/10 group-hover:border-[#FFD700]/50 transition-all">
       <img 
         src={img} 

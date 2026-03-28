@@ -1,12 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const HeroBanner = () => {
+const HeroBanner = ({ image }) => {
   return (
     <div className="relative h-[500px] w-full rounded-[2.5rem] overflow-hidden bg-[#111] border border-white/5">
       {/* Background Image with Overlay */}
       <img 
-        src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1600" 
+        src={image || "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1600"} 
         className="absolute inset-0 w-full h-full object-cover opacity-50"
         alt="Hero"
       />

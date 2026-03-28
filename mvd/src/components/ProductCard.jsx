@@ -1,57 +1,59 @@
 import React from 'react';
-import { ShoppingBag, AlertCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Zap, Star } from 'lucide-react';
 
-// Use default values in the destructuring to prevent "undefined" errors
-const ProductCard = ({ 
-  name = "Premium Item", 
-  price = 0, 
-  discount = "New", 
-  img = "" 
-}) => {
-  
-  // Internal check: If there's no name or price, something is wrong with the data source
-  if (!name && !price) {
-    return (
-      <div className="h-64 bg-red-900/10 border border-dashed border-red-500/30 rounded-2xl flex items-center justify-center flex-col p-4">
-        <AlertCircle className="text-red-500 mb-2" />
-        <span className="text-[10px] text-red-200 uppercase">Data Resolution Error</span>
-      </div>
-    );
-  }
+const ProductCard = ({ product, onAdd }) => {
+  // Safety check to prevent "undefined" crashes
+  if (!product) return null;
+
+  const { name, price, img, tag } = product;
 
   return (
-    <div className="group bg-[#111] border border-white/5 rounded-2xl overflow-hidden hover:border-[#FFD700]/30 transition-all duration-500">
-      <div className="relative h-64 overflow-hidden bg-[#1a1a1a]">
-        {img ? (
-          <img 
-            src={img} 
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-            alt={name}
-            onError={(e) => { e.target.src = "https://via.placeholder.com/400x500?text=Lumina+Luxury"; }}
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gray-900 text-gray-700">No Image</div>
+    <motion.div 
+      whileHover={{ y: -8 }}
+      className="group bg-[#111] rounded-[2.5rem] border border-white/5 overflow-hidden transition-all hover:border-[#FFD700]/20"
+    >
+      {/* Image Container */}
+      <div className="relative aspect-[4/5] overflow-hidden bg-black">
+        {tag && (
+          <div className="absolute top-6 left-6 z-10 px-4 py-1.5 bg-[#FFD700] text-black text-[8px] font-black uppercase tracking-widest rounded-full shadow-xl">
+            {tag}
+          </div>
         )}
         
-        <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-[#FFD700] border border-[#FFD700]/20">
-          {discount}
-        </div>
+        <img 
+          src={img || "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=400"} 
+          alt={name} 
+          className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#111] via-transparent to-transparent opacity-60" />
       </div>
 
-      <div className="p-5">
-        <h3 className="font-medium text-gray-200 group-hover:text-[#FFD700] transition-colors truncate">
-          {name}
-        </h3>
-        <div className="flex justify-between items-center mt-4">
-          <span className="text-xl font-bold text-white">
-            ${typeof price === 'number' ? price.toLocaleString() : price}
-          </span>
-          <button className="p-2 rounded-lg bg-white/5 hover:bg-gradient-to-br hover:from-[#FFD700] hover:to-[#FFAA00] hover:text-black transition-all active:scale-90">
-            <ShoppingBag size={18} />
-          </button>
+      {/* Content Section */}
+      <div className="p-8">
+        <div className="flex justify-between items-start mb-6">
+          <div>
+            <h3 className="text-lg font-bold uppercase tracking-tighter text-white group-hover:text-[#FFD700] transition-colors">
+              {name || "Lumina Unit"}
+            </h3>
+            <div className="flex gap-1 mt-1">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} size={8} className="fill-[#FFD700] text-[#FFD700]" />
+              ))}
+            </div>
+          </div>
+          <span className="text-xl font-black italic text-[#FFD700]">${price || "000"}</span>
         </div>
+
+        <button 
+          onClick={() => onAdd && onAdd(product)}
+          className="w-full py-4 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center gap-3 text-[10px] font-black uppercase tracking-widest hover:bg-[#FFD700] hover:text-black hover:border-[#FFD700] transition-all group/btn"
+        >
+          <span>Add to Manifest</span>
+          <Zap size={14} className="group-hover/btn:fill-black transition-colors" />
+        </button>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
